@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const HF_MODEL = "distilbert-base-uncased-finetuned-sst-2-english";
-const HF_API_URL = `https://api-inference.huggingface.co/models/${HF_MODEL}`;
+const HF_MODEL = "distilbert/distilbert-base-uncased-finetuned-sst-2-english";
+const HF_API_URL = `https://router.huggingface.co/hf-inference/models/${HF_MODEL}`;
 const MAX_RETRIES = 3;
 const RETRY_DELAY = 2000;
 
