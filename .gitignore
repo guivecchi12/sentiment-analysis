@@ -36,6 +36,11 @@ yarn-error.log*
 # keep .env.example
 !.env.example
 
+# database
+data/*.db
+data/*.db-wal
+data/*.db-shm
+
 # vercel
 .vercel
 

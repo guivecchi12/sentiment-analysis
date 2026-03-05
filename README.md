@@ -1,36 +1,95 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sentiment Analysis Dashboard
+
+A professional sentiment analysis dashboard built with Next.js that visualizes the Twitter US Airline Sentiment dataset and provides live AI-powered text analysis.
+
+## Features
+
+- **Interactive Dashboard** — Visualize 14,600+ tweets across 6 US airlines with donut charts, stacked bar charts, area charts, and more
+- **Live Sentiment Analysis** — Analyze any text in real-time using a HuggingFace AI model (DistilBERT)
+- **Dark/Light Mode** — Full theme support across all components and charts
+- **Responsive Design** — Collapsible sidebar and responsive chart layouts for mobile and desktop
+
+## Tech Stack
+
+- **Next.js 15** (App Router, TypeScript)
+- **Tailwind CSS** + **shadcn/ui** (New York style, Zinc base)
+- **Recharts** for data visualizations
+- **HuggingFace Inference API** for live sentiment analysis
+- **PapaParse** for server-side CSV parsing
+- **next-themes** for dark/light mode
+- **date-fns** for date formatting
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+
+- A free [HuggingFace API token](https://huggingface.co/settings/tokens)
+
+### Installation
+
+```bash
+npm install
+```
+
+### Environment Setup
+
+Copy the example env file and add your HuggingFace token:
+
+```bash
+cp .env.example .env.local
+```
+
+Edit `.env.local` and add your token:
+
+```
+HUGGINGFACE_API_TOKEN=hf_your_token_here
+```
+
+### Run the Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the dashboard.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+├── app/
+│   ├── dashboard/       # Server component — charts with server-parsed CSV data
+│   ├── analyze/         # Client component — live AI sentiment analysis
+│   └── api/
+│       ├── sentiment-data/  # GET: aggregated dataset JSON
+│       └── analyze/         # POST: proxies to HuggingFace API
+├── components/
+│   ├── layout/          # Sidebar, header, theme toggle
+│   ├── dashboard/       # Stats cards and chart components
+│   └── analyze/         # Text input, result display, history
+├── lib/
+│   ├── types.ts         # TypeScript interfaces
+│   └── csv-parser.ts    # Server-side CSV parsing and aggregation
+└── hooks/
+    └── use-analysis-history.ts  # Session state for analyzed texts
+```
 
-## Learn More
+## Dataset
 
-To learn more about Next.js, take a look at the following resources:
+The dashboard uses the [Twitter US Airline Sentiment](https://www.kaggle.com/datasets/crowdflower/twitter-airline-sentiment) dataset from Kaggle, containing tweets about 6 major US airlines labeled as positive, negative, or neutral.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+To download the original dataset (requires Kaggle CLI):
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+./scripts/download-dataset.sh
+```
 
-## Deploy on Vercel
+## Architecture Decisions
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Decision | Choice | Rationale |
+|----------|--------|-----------|
+| Dashboard page | Server component | CSV parsed server-side, no large file sent to client |
+| Chart components | Client components | Recharts requires browser APIs |
+| HuggingFace calls | API route proxy | Hides token from client, handles cold-start retries |
+| Analysis history | React state only | Session-scoped, no persistence needed |

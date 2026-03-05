@@ -5,7 +5,7 @@ import {
   getSentimentByAirline,
   getSentimentTimeline,
   getNegativeReasons,
-} from "@/lib/csv-parser";
+} from "@/lib/tweet-repository";
 import type { SentimentDataResponse } from "@/lib/types";
 
 export async function GET() {

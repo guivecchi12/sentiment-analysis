@@ -5,7 +5,7 @@ import {
   getSentimentByAirline,
   getSentimentTimeline,
   getNegativeReasons,
-} from "@/lib/csv-parser";
+} from "@/lib/tweet-repository";
 import { StatsCards } from "@/components/dashboard/stats-cards";
 import { OverallSentimentChart } from "@/components/dashboard/overall-sentiment-chart";
 import { SentimentByAirlineChart } from "@/components/dashboard/sentiment-by-airline-chart";

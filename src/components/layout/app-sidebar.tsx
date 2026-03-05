@@ -1,6 +1,6 @@
 "use client";
 
-import { BarChart3, MessageSquareText } from "lucide-react";
+import { BarChart3, Database, FileText, MessageSquareText } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -20,6 +20,16 @@ const navItems = [
     title: "Dashboard",
     href: "/dashboard",
     icon: BarChart3,
+  },
+  {
+    title: "Tweets",
+    href: "/tweets",
+    icon: Database,
+  },
+  {
+    title: "Reports",
+    href: "/reports",
+    icon: FileText,
   },
   {
     title: "Live Analysis",
